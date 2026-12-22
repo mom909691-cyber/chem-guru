@@ -2,6 +2,7 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chem Guru</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f4d3a">
 <style>
 :root{color-scheme:light dark}
 body{margin:auto;max-width:900px;padding:12px;font:17px/1.5 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
@@ -14,8 +15,9 @@ select option{color:#000;background:#fff}.row{display:flex;gap:8px;flex-wrap:wra
 details{margin:6px 0;border:1px solid #00897b;border-radius:10px;padding:6px 10px}summary{font-weight:700;cursor:pointer}
 details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{background:#00897b44}[hidden]{display:none!important}details details{margin-left:8px;border-color:#00897b88}
 </style></head><body>
-<div id="home"><h2>⚗️ Chem Guru</h2>
+<div id="home"><div class="row" style="align-items:center"><img src="icon-192.png" width="48" height="48" alt="" style="border-radius:12px"><h2 style="margin:0;flex:1">Chem Guru</h2><button id="inst">📲 App install</button></div><div id="ih" hidden style="font-size:15px;margin:6px 0"></div>
 <input id="find" placeholder="🔍 Topic dhoondo" style="width:100%;box-sizing:border-box">
+<label style="font-size:15px"><input type="checkbox" id="only"> ✓ सिर्फ़ तैयार topics दिखाओ</label>
 <div id="list"></div></div>
 <div id="cls" hidden><button id="back">← Wapas</button>
 <h3 id="now"></h3>
@@ -67,6 +69,38 @@ const X={
 {lv:"MSc",b:["Leveling effect","Superacid: H₀ < −12","HSAB: hard–hard, soft–soft","Acid = LUMO, Base = HOMO"],s:"Master's level. पहला: leveling effect. पानी में कोई भी strong acid पूरी तरह टूटकर H₃O plus बना देता है, इसलिए पानी में HCl और HClO₄ बराबर मज़बूत दिखते हैं. फ़र्क देखने के लिए acetic acid जैसा कमज़ोर solvent लेना पड़ता है. दूसरा: superacids, जो सौ प्रतिशत sulfuric acid से भी ज़्यादा acidic हैं, यानी Hammett acidity function माइनस बारह से भी कम. तीसरा: Pearson का HSAB सिद्धांत. Hard acid, यानी छोटा और ज़्यादा charge वाला, hard base से अच्छा बंधता है, और soft acid soft base से. और Lewis की सोच को molecular orbital में बदलें तो acid का LUMO, base के HOMO से electrons लेता है."},
 {lv:"MSc",b:["आधा equivalence: pH = pKa","Weak acid + strong base: equivalence पर pH > 7","Polyprotic: Ka₁ ≫ Ka₂"],s:"आख़िरी हिस्सा: titration curve. Weak acid को strong base से titrate करो तो आधे equivalence point पर acid और उसका salt बराबर होते हैं, इसलिए वहाँ pH बराबर pKa होता है. यही pKa नापने का सबसे अच्छा तरीका है. Equivalence point पर pH सात से ज़्यादा आता है, क्योंकि बना हुआ salt पानी से hydrolyse होकर थोड़ा base बनाता है. और phosphoric acid जैसे polyprotic acid में हर proton की अलग Ka होती है, और पहली Ka दूसरी से बहुत ज़्यादा होती है, इसलिए curve में कई छलाँगें दिखती हैं."}]};
 for(const k in T){T[k].st.forEach((x,i)=>x.lv=['School','School','BSc'][i]);T[k].st.push(...X[k])}
+
+T["Gas laws"]={pic:sv('<text x="20" y="30">Boyle: P ∝ 1/V</text><text x="20" y="60">Charles: V ∝ T (kelvin)</text><text x="20" y="90">PV = nRT</text>'),
+st:[
+{lv:"School",b:["Boyle: P × V = स्थिर","Charles: V ∝ T","Avogadro: V ∝ n","(T हमेशा kelvin में)"],s:"Bittu, साइकिल के पंप का मुँह उँगली से बंद करो और दबाओ. हवा दबती है, volume कम होता है और दबाव बढ़ता है. यही Boyle का नियम है: temperature वही रहे तो pressure गुणा volume हमेशा बराबर रहता है. गुब्बारे को गर्म करो तो वह फूलता है, यह Charles का नियम है: pressure वही रहे तो volume temperature के साथ बढ़ता है, पर temperature kelvin में लेना होता है. और ज़्यादा गैस भरो तो volume बढ़ता है, यह Avogadro का नियम है."},
+{lv:"School",b:["PV = nRT","R = 0.0821 L·atm/mol·K","R = 8.314 J/mol·K","Dalton: P = P₁ + P₂ + …","Graham: rate ∝ 1/√M"],s:"तीनों नियम मिलाकर बनता है ideal gas equation: P V बराबर n R T. यहाँ R gas constant है. Litre और atmosphere में इसकी value शून्य दशमलव शून्य आठ दो एक होती है, और joule में आठ दशमलव तीन एक चार. Dalton का नियम: कई गैसों के मिश्रण का कुल pressure सबका जोड़ होता है. और Graham का नियम: हल्की गैस तेज़ फैलती है, यानी diffusion का rate molar mass के वर्गमूल के उल्टे अनुपात में होता है."},
+{lv:"BSc",b:["u_rms = √(3RT/M)","KE = (3/2) kT प्रति अणु","u_mp : u_avg : u_rms = 1 : 1.128 : 1.225","Maxwell वितरण"],s:"Degree में हम पूछते हैं कि गैस का pressure आता कहाँ से है. Kinetic theory कहती है कि अणु लगातार दीवारों से टकराते हैं. इससे pressure बराबर एक तिहाई गुणा m N c वर्ग भाग V निकलता है. एक अणु की औसत kinetic energy होती है डेढ़ गुणा k T, यानी सिर्फ़ temperature पर निर्भर. सारे अणु एक ही speed से नहीं चलते, उनकी speeds Maxwell वितरण में फैली होती हैं. तीन speeds होती हैं: सबसे संभावित, औसत और root mean square. उनका अनुपात एक, एक दशमलव एक दो आठ, और एक दशमलव दो दो पाँच होता है."},
+{lv:"MSc",b:["Z = PV/nRT","(P + an²/V²)(V − nb) = nRT","T_c = 8a/27Rb","P_c = a/27b², V_c = 3b","T_B = a/Rb"],s:"Master's level पर देखते हैं कि real gas ideal से अलग क्यों चलती है. Compressibility factor Z बराबर P V भाग n R T. Ideal गैस में Z हमेशा एक होता है. Van der Waals ने दो सुधार किए: अणुओं के बीच आकर्षण, जिसे a से दिखाया, और अणुओं का अपना आकार, जिसे b से. समीकरण है P जोड़ a n वर्ग भाग V वर्ग, गुणा V माइनस n b, बराबर n R T. इसी से critical constants निकलते हैं: T c बराबर आठ a भाग सत्ताईस R b, P c बराबर a भाग सत्ताईस b वर्ग, और V c बराबर तीन b. Boyle temperature वह है जहाँ गैस बहुत ज़्यादा pressure तक ideal जैसा चलती है, T B बराबर a भाग R b."}],
+qa:[["boyle","Boyle का नियम: temperature वही हो तो pressure गुणा volume स्थिर रहता है."],["charles","Charles का नियम: pressure वही हो तो volume, kelvin temperature के अनुपात में बढ़ता है."],["ideal","Ideal gas में अणुओं के बीच कोई आकर्षण नहीं होता और अणुओं का volume नगण्य माना जाता है."],["vander","Van der Waals समीकरण आकर्षण (a) और अणुओं के आकार (b) के सुधार जोड़कर real gas को बताता है."]],
+qz:["एक mole ideal गैस zero degree और एक atmosphere पर कितने litre जगह घेरती है? सिर्फ़ संख्या बोलो.",["22.4","22.41","22.4l","बाईस"]]};
+T["First law"]={pic:sv('<text x="20" y="35">ΔU = q + w</text><text x="20" y="70">ΔH = ΔU + Δn(g)RT</text><text x="20" y="105">Cp − Cv = R</text>'),
+st:[
+{lv:"School",b:["ऊर्जा बनती या मिटती नहीं","ΔU = q + w","q = ऊष्मा, w = कार्य"],s:"Bittu, ऊर्जा न कभी बनती है और न कभी खत्म होती है, वह सिर्फ़ एक रूप से दूसरे रूप में बदलती है. यही thermodynamics का पहला नियम है. किसी system की अंदरूनी ऊर्जा U तब बदलती है जब उसे गर्मी मिलती है या उस पर काम होता है. Formula है delta U बराबर q जोड़ w. यहाँ q वह गर्मी है जो system को मिली, और w वह काम है जो system पर किया गया. जैसे पंप से गैस दबाओगे तो w positive होगा और गैस गर्म हो जाएगी."},
+{lv:"School",b:["विस्तार: w = −P·ΔV","H = U + PV","ΔH = q (constant P)","ΔU = q (constant V)"],s:"जब गैस फैलती है तो वह बाहर के दबाव के खिलाफ़ काम करती है, इसलिए w बराबर माइनस P गुणा delta V होता है, और system की ऊर्जा घटती है. अब enthalpy: H बराबर U जोड़ P V. मोटी बात यह है कि constant pressure पर जो गर्मी सोखी या छोड़ी जाती है, वही delta H है. और constant volume पर वही गर्मी delta U होती है. Open बर्तन में होने वाली ज़्यादातर reactions constant pressure पर होती हैं, इसलिए हम delta H इस्तेमाल करते हैं."},
+{lv:"BSc",b:["ΔH = ΔU + Δn(g)RT","Cp − Cv = R (1 mol ideal)","w = −Pext·ΔV","w(rev,iso) = −nRT ln(V₂/V₁)"],s:"Degree level पर इन दोनों को जोड़ते हैं. Gas वाली reaction में delta H बराबर delta U जोड़ delta n g गुणा R T, जहाँ delta n g है gaseous products के moles में से gaseous reactants के moles घटाओ. Heat capacity: constant pressure वाली Cp हमेशा constant volume वाली Cv से बड़ी होती है, क्योंकि गर्म होते समय गैस फैलकर काम भी करती है. Ideal gas के एक mole के लिए Cp माइनस Cv बराबर R. और अगर ideal गैस constant temperature पर reversibly फैले तो काम बराबर माइनस n R T गुणा natural log V दो भाग V एक."},
+{lv:"MSc",b:["U, H = state function (exact dU)","q, w = path function","ideal gas iso: ΔU = 0","adiabatic rev: PVᵞ = const, γ = Cp/Cv","Joule–Thomson: μ = (∂T/∂P)_H"],s:"अब गहरी बात. U और H state functions हैं, यानी उनका बदलाव सिर्फ़ शुरू और अंत की हालत पर निर्भर करता है, रास्ते पर नहीं. Mathematically उनका dU exact differential होता है. पर q और w रास्ते पर निर्भर करते हैं. Ideal gas की U सिर्फ़ temperature पर निर्भर करती है, इसलिए isothermal प्रक्रिया में delta U शून्य होता है, और q बराबर माइनस w. Reversible adiabatic प्रक्रिया में q शून्य है, और P V की घात gamma स्थिर रहती है, जहाँ gamma बराबर Cp भाग Cv. Joule-Thomson effect में गैस को पतले छेद से निकालते हैं, enthalpy स्थिर रहती है, और temperature बदल सकता है. वह बदलाव mu बराबर dT भाग dP, constant H पर. Inversion temperature के ऊपर गैस गर्म होती है और नीचे ठंडी."}],
+qa:[["enthalpy","Enthalpy H बराबर U जोड़ PV. Constant pressure पर q बराबर delta H होता है."],["state","State function वह है जिसका बदलाव सिर्फ़ शुरू और अंत की अवस्था पर निर्भर करता है, जैसे U, H, S, G."],["adiabatic","Adiabatic प्रक्रिया में system और आसपास के बीच गर्मी का आदान-प्रदान नहीं होता, यानी q शून्य."]],
+qz:["Ideal gas के isothermal expansion में delta U कितना होता है?",["0","zero","शून्य","जीरो","shunya"]]};
+T["Second law and entropy"]={pic:sv('<text x="15" y="35">dS = q_rev / T</text><text x="15" y="70">ΔS(universe) &gt; 0 : spontaneous</text><text x="15" y="105">S = k ln W</text>'),
+st:[
+{lv:"School",b:["खुद-ब-खुद होने वाली क्रिया","गर्मी: गर्म → ठंडा","Entropy = अव्यवस्था","बर्फ पिघलना: S बढ़ता है"],s:"Bittu, तुम्हारे कमरे में चीज़ें अपने आप बिखर जाती हैं, पर अपने आप सजती नहीं. Chemistry में भी यही होता है. गर्म चाय ठंडी होती है, ठंडी चाय अपने आप गर्म नहीं होती. इस दिशा को तय करने वाली चीज़ का नाम है entropy, जिसे अव्यवस्था की माप मान सकते हो. बर्फ पिघलकर पानी बनती है तो अणु ज़्यादा आज़ाद हो जाते हैं, इसलिए entropy बढ़ती है. गैस फैलती है तो भी बढ़ती है. दूसरा नियम कहता है कि अपने आप होने वाली क्रिया में पूरे universe की entropy बढ़ती है."},
+{lv:"BSc",b:["dS = q_rev / T","ΔS_fus = ΔH_fus / T","बर्फ: 6010/273 ≈ 22 J/mol·K","ΔS(iso gas) = nR ln(V₂/V₁)","Carnot: η = 1 − Tc/Th"],s:"Degree में entropy की सही definition आती है: dS बराबर reversibly सोखी गई गर्मी भाग temperature. बर्फ़ के पिघलने पर, जहाँ T शून्य डिग्री यानी दो सौ तिहत्तर kelvin है और delta H fusion छह हज़ार दस joule प्रति mole, entropy में बदलाव छह हज़ार दस भाग दो सौ तिहत्तर, यानी लगभग बाईस joule प्रति mole kelvin. Ideal गैस जब constant temperature पर volume V एक से V दो तक फैले तो delta S बराबर n R ln V दो भाग V एक. और heat engine की सबसे ज़्यादा efficiency, Carnot efficiency, बराबर एक माइनस T ठंडा भाग T गर्म."},
+{lv:"MSc",b:["S = k ln W","Clausius: ∮ dq/T ≤ 0","ΔS_sys + ΔS_surr ≥ 0","Third law: S(0 K, perfect crystal) = 0","Residual entropy"],s:"Master's level पर entropy का मतलब सांख्यिकी से निकलता है. Boltzmann ने बताया कि S बराबर k गुणा natural log W, जहाँ W उन microstates की संख्या है जो एक ही macroscopic हालत देती हैं. जितने ज़्यादा तरीके, उतनी ज़्यादा entropy. Clausius की असमानता कहती है कि बंद चक्र में dq भाग T का integral शून्य से छोटा या बराबर होता है, और बराबर तभी जब प्रक्रिया reversible हो. सही कसौटी है system और आसपास की entropy का जोड़ शून्य से बड़ा होना. Third law कहता है कि absolute zero पर perfect crystal की entropy शून्य होती है. पर कुछ पदार्थ जैसे CO और बर्फ़ में अणु अलग-अलग दिशा में जमे रह जाते हैं, इसलिए उनमें residual entropy बची रहती है."}],
+qa:[["entropy","Entropy अव्यवस्था या microstates की संख्या की माप है. बिखराव बढ़ने पर बढ़ती है."],["carnot","Carnot efficiency बराबर एक माइनस T ठंडा भाग T गर्म, temperatures kelvin में."],["spontaneous","Spontaneous क्रिया में universe की कुल entropy बढ़ती है."]],
+qz:["अपने आप होने वाली क्रिया में universe की entropy बढ़ती है, घटती है, या स्थिर रहती है?",["बढ़ती","badhti","increase","increases","बढ़"]]};
+T["Free energy"]={pic:sv('<text x="15" y="35">ΔG = ΔH − TΔS</text><text x="15" y="70">ΔG° = −RT ln K</text><text x="15" y="105">ΔG° = −nFE°</text>'),
+st:[
+{lv:"School",b:["G = H − TS","ΔG &lt; 0 → अपने आप","ΔG = 0 → संतुलन","ΔG &gt; 0 → नहीं होगी"],s:"Bittu, किसी क्रिया के अपने आप होने के लिए ऊर्जा और अव्यवस्था दोनों देखनी पड़ती हैं. Gibbs ने दोनों को एक number में जोड़ा, जिसे free energy कहते हैं. G बराबर H माइनस T S. नियम बहुत आसान है: अगर delta G शून्य से कम है तो क्रिया अपने आप होगी, शून्य है तो संतुलन है, और शून्य से ज़्यादा है तो क्रिया अपने आप नहीं होगी, उल्टी दिशा में होगी."},
+{lv:"BSc",b:["ΔG = ΔH − TΔS","ΔH−, ΔS+ : हमेशा spontaneous","ΔH+, ΔS− : कभी नहीं","बाकी दो: T पर निर्भर","ΔG° = −RT ln K"],s:"Degree में delta G बराबर delta H माइनस T delta S. अगर delta H ऋणात्मक है और delta S धनात्मक है तो क्रिया हर temperature पर होती है. अगर delta H धनात्मक है और delta S ऋणात्मक है तो किसी भी temperature पर नहीं होती. बाकी दोनों हालतों में temperature तय करता है. जैसे बर्फ़ का पिघलना: delta H धनात्मक और delta S धनात्मक है, इसलिए यह ऊँचे temperature पर spontaneous है, शून्य डिग्री पर delta G शून्य है. Equilibrium constant से संबंध: delta G standard बराबर माइनस R T ln K. और electrochemistry में delta G standard बराबर माइनस n F E standard."},
+{lv:"MSc",b:["μᵢ = (∂G/∂nᵢ)_T,P","ΔG = ΔG° + RT ln Q","dG = V dP − S dT","d ln K/dT = ΔH°/RT²","Gibbs–Helmholtz"],s:"Master's level पर free energy का असली मतलब आता है: chemical potential. किसी पदार्थ का mu बराबर G का उसके moles के हिसाब से बदलाव, T और P स्थिर रखकर. Reaction की ताक़त बताता है delta G बराबर delta G standard जोड़ R T ln Q, जहाँ Q reaction quotient है. Equilibrium पर Q बराबर K और delta G शून्य. Fundamental समीकरण है dG बराबर V dP माइनस S dT. इसी से Maxwell relations और Gibbs-Helmholtz समीकरण निकलते हैं. Gibbs-Helmholtz से van't Hoff समीकरण बनता है: d ln K भाग dT बराबर delta H standard भाग R T वर्ग. यानी endothermic reaction में temperature बढ़ाने पर K बढ़ता है."}],
+qa:[["gibbs","Gibbs free energy G बराबर H माइनस TS. Constant T और P पर delta G ऋणात्मक हो तो क्रिया spontaneous है."],["potential","Chemical potential बराबर G का उस पदार्थ के moles के हिसाब से बदलाव, constant T और P पर."],["equilibrium","Equilibrium पर delta G शून्य होता है और Q बराबर K."]],
+qz:["Equilibrium पर delta G कितना होता है?",["0","zero","शून्य","जीरो"]]};
+
 const C={
 "Physical Chemistry":{
 "Gaseous state":"Gas laws,Kinetic theory of gases,Real gases,Liquefaction of gases",
@@ -125,22 +159,23 @@ const C={
 let cur=null,si=0,asked=false,run=0;
 function build(f){const L=$('list');L.innerHTML='';f=(f||'').toLowerCase();
  for(const br in C){const d=document.createElement('details');let n=0;d.innerHTML='<summary>'+br+'</summary>';
-  for(const ch in C[br]){const ts=C[br][ch].split(',').filter(x=>!f||x.toLowerCase().includes(f));if(!ts.length)continue;n++;
+  for(const ch in C[br]){const ts=C[br][ch].split(',').filter(x=>(!f||x.toLowerCase().includes(f))&&(!$('only').checked||T[x]));if(!ts.length)continue;n++;
    const e=document.createElement('details');e.open=!!f;e.innerHTML='<summary>'+ch+'</summary>';
    ts.forEach(t=>{const b=document.createElement('button');b.textContent=t+(T[t]?' ✓':'');if(T[t])b.className='ok';b.onclick=()=>openT(t);e.append(b)});d.append(e)}
   if(n){d.open=!!f;L.append(d)}}}
 function board(){const t=T[cur];$('now').textContent=cur;
  if(!t){$('bb').innerHTML='<h3>'+cur+'</h3>Is topic ka lesson abhi nahi bana hai. ✓ wale topics abhi padh sakte ho. Wapas jaakar unhe chuno.';return}
  const s=t.st[si];$('bb').innerHTML='<h3>'+cur+' · '+s.lv+' · '+(si+1)+'/'+t.st.length+'</h3>'+s.b.map(x=>'• '+x).join('<br>')+(si===0?t.pic:'');}
-function openT(n){cur=n;si=0;asked=false;$('home').hidden=true;$('cls').hidden=false;scrollTo(0,0);board();if(T[n])speak(T[n].st[0].s)}
+function openT(n){cur=n;si=0;asked=false;$('home').hidden=true;$('cls').hidden=false;scrollTo(0,0);board();speak(T[n]?T[n].st[0].s:'Bittu, इस topic का lesson अभी नहीं बना है. जिन topics के आगे सही का निशान है, उन्हें चुनो.')}
 let fz=22;const sf=d=>{fz=Math.max(14,Math.min(40,fz+d));document.documentElement.style.setProperty('--fs',fz+'px')};$('sm').onclick=()=>sf(-3);$('bgr').onclick=()=>sf(3);
 $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():$('cls').requestFullscreen()}catch(e){}};
 $('back').onclick=()=>{stop();$('cls').hidden=true;$('home').hidden=false};
 function stop(){run++;window.speechSynthesis&&speechSynthesis.cancel();$('t').className=$('s').className=''}
-function speak(x){stop();if(!window.speechSynthesis)return;const me=run;
+function speak(x){stop();const me=run;if(!window.speechSynthesis){$('bb').innerHTML+='<br><small>इस browser में आवाज़ नहीं है. Chrome में खोलो.</small>';return}
+ let st=false;setTimeout(()=>{if(me===run&&!st)$('bb').innerHTML+='<br><small>⚠️ आवाज़ नहीं आई? Phone Settings → Language → Text-to-speech → Google → Hindi voice download करो, और volume देखो.</small>'},3000);
  const a=x.match(/[^.?!]+[.?!]*/g)||[x];
  a.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='hi-IN';const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v){u.voice=v;u.lang=v.lang}
- u.pitch=+$('tone').value;u.rate=+$('rate').value;u.onstart=()=>{if(me===run)$('t').className='talk'};
+ u.pitch=+$('tone').value;u.rate=+$('rate').value;u.onstart=()=>{st=true;if(me===run)$('t').className='talk'};
  if(i===a.length-1)u.onend=()=>{if(me===run)$('t').className=''};speechSynthesis.speak(u)})}
 function say(x){const h=$('bb');h.innerHTML+='<br><span style="color:#9be7ff">Ma’am: '+x+'</span>';speak(x)}
 function go(d){if(!cur||!T[cur])return;si=Math.max(0,Math.min(T[cur].st.length-1,si+d));board();speak(T[cur].st[si].s)}
@@ -148,7 +183,7 @@ function answer(){const q=$('q').value.trim().toLowerCase();$('q').value='';if(!
  $('s').className='talk';setTimeout(()=>$('s').className='',1200);
  if(asked){asked=false;const ok=(q.match(/[a-z0-9\u0900-\u097f]+/g)||[]).some(w=>T[cur].qz[1].includes(w));return say(ok?'शाबाश Bittu, बिल्कुल सही!':'नहीं Bittu, सही जवाब है '+T[cur].qz[1][0]+'.')}
  const h=T[cur].qa.find(a=>q.includes(a[0]));say(h?h[1]:'Bittu, इसका जवाब मेरे notes में नहीं है. लिख लो, बाद में देखेंगे.')}
-$('find').oninput=e=>build(e.target.value);$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('find').oninput=e=>build(e.target.value);$('only').onchange=()=>build($('find').value);$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
 $('play').onclick=()=>cur&&T[cur]&&speak(T[cur].st[si].s);$('stop').onclick=stop;
 $('quiz').onclick=()=>{if(cur&&T[cur]){asked=true;say(T[cur].qz[0])}};$('send').onclick=answer;
 $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;const no=()=>say('Mic nahi chala. Keyboard ka mic ya typing use karo.');
@@ -156,4 +191,7 @@ $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecog
 function vs(){$('voice').length=1;speechSynthesis.getVoices().filter(v=>/^(hi|en[-_]IN)/.test(v.lang)).forEach(v=>$('voice').add(new Option(v.name)))}
 if(window.speechSynthesis){vs();speechSynthesis.onvoiceschanged=vs}
 build();
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+$('inst').onclick=async()=>{if(dp){dp.prompt();dp=null}else{$('ih').hidden=false;$('ih').textContent='Chrome में ऊपर ⋮ मेनू दबाओ, फिर "Install app" या "Add to Home screen" चुनो. अगर यह नहीं दिखे तो साइट को एक बार reload करके फिर कोशिश करो.'}};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
