@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Guru Offline</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:auto;max-width:600px;padding:14px;font:17px/1.6 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
+button,select,input{font:inherit;padding:9px 12px;border-radius:10px;border:2px solid #00897b;background:transparent;color:inherit}
+select option{color:#000;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}input{flex:1;min-width:0}
+#room{display:flex;justify-content:space-between;font-size:64px;text-align:center;border-bottom:8px solid #e8590c}
+#room small{display:block;font-size:16px}.talk{animation:t .4s infinite alternate}@keyframes t{to{transform:translateY(-6px)}}
+svg{width:100%;background:#fff;border-radius:12px;font:15px system-ui}
+</style></head><body>
+<h2>⚗️ Chem Guru</h2>
+<div class="row"><select id="topic"></select><select id="level"><option value="0">Zero</option><option value="1">Medium</option><option value="2">Advanced</option></select><select id="voice"><option value="">Default awaaz</option></select></div>
+<div id="room"><div id="t">👩‍🏫<small>Rachana ma’am</small></div><div id="s">👦<small>Bittu</small></div></div>
+<div id="pic"></div>
+<p id="text"></p>
+<div class="row"><button id="play">🔊 Suno</button><button id="stop">⏹ Roko</button><button id="quiz">Ma’am, sawal poochho</button></div>
+<div class="row"><input id="q" placeholder="Bittu ka sawal ya jawab"><button id="mic">🎤 Bolo</button><button id="send">Bhejo</button></div>
+<script>
+const svg=b=>'<svg viewBox="0 0 320 150" fill="#111">'+b+'</svg>';
+// Naya topic jodne ke liye isi format me ek aur block likho
+const T={
+"Atom":{pic:svg('<circle cx="160" cy="75" r="60" fill="none" stroke="#00897b" stroke-width="2"/><circle cx="160" cy="75" r="20" fill="#e8590c"/><circle cx="220" cy="75" r="7" fill="#1c7ed6"/><text x="5" y="20">Nucleus: p + n</text><text x="230" y="78">electron</text>'),
+l:["Bittu, socho ek cricket stadium. बीच में रखा एक कंचा है nucleus, और बहुत दूर घूमते हैं electrons. Atom का ज़्यादातर हिस्सा खाली है. Nucleus में proton (positive) और neutron (कोई charge नहीं) होते हैं. Electron negative होता है.",
+"Atomic number Z मतलब protons की गिनती. Mass number A मतलब protons और neutrons का जोड़. तो neutrons = A − Z. Sodium में Z 11 और A 23 है, इसलिए neutrons 12. Shells में electrons 2, 8, 1 भरते हैं.",
+"Bittu, electron को wave की तरह भी देखते हैं. Orbital वह जगह है जहाँ electron मिलने की संभावना ज़्यादा होती है. चार quantum numbers n, l, m और s होते हैं. Pauli principle: एक atom में दो electrons के चारों numbers एक जैसे नहीं हो सकते."],
+qa:[["proton","Proton positive charge वाला कण है, जो nucleus में रहता है."],["neutron","Neutron पर कोई charge नहीं होता. वह nucleus में रहता है."],["electron","Electron negative charge वाला बहुत हल्का कण है, जो nucleus के बाहर रहता है."],["orbital","Orbital वह क्षेत्र है जहाँ electron मिलने की probability ज़्यादा होती है."]],
+quiz:["Carbon का Z 6 और A 12 है. Neutrons कितने?",["6","six","छह","छः"]]},
+"Mole concept":{pic:svg('<text x="90" y="30">1 mole</text><text x="40" y="70" font-size="24" fill="#e8590c">6.022 × 10²³ कण</text><text x="40" y="110">moles = mass ÷ molar mass</text>'),
+l:["Bittu, जैसे 1 दर्जन मतलब 12 केले, वैसे 1 mole मतलब 6.022 × 10²³ कण. कण बहुत छोटे होते हैं, इसलिए इतने बड़े bundle में गिनते हैं.",
+"Formula याद रखो: moles = mass ÷ molar mass. 36 gram पानी में, molar mass 18 है, तो 2 mole. कण होंगे 2 × 6.022 × 10²³. STP (0°C, 1 atm) पर 1 mole ideal gas लगभग 22.4 litre लेती है.",
+"Reaction में limiting reagent वह है जो पहले खत्म होता है. 2H₂ + O₂ → 2H₂O में 4 mole H₂ और 1 mole O₂ लो, तो O₂ limiting है और 2 mole पानी बनेगा."],
+qa:[["avogadro","Avogadro number 6.022 × 10²³ प्रति mole है."],["molar","Molar mass एक mole पदार्थ का mass है, gram प्रति mole में."],["limiting","Limiting reagent पहले खत्म होकर product की मात्रा तय करता है."]],
+quiz:["44 gram CO₂ में कितने mole?",["1","one","एक"]]},
+"Acid-Base":{pic:svg('<rect x="20" y="60" width="140" height="30" fill="#e03131"/><rect x="160" y="60" width="140" height="30" fill="#1c7ed6"/><text x="20" y="50">pH 0 acid</text><text x="135" y="115">7 neutral</text><text x="230" y="50">base 14</text>'),
+l:["Bittu, नींबू खट्टा है, वह acid है. साबुन चिकना और कड़वा है, वह base है. Acid नीले litmus को लाल करता है और base लाल को नीला.",
+"Arrhenius के हिसाब से acid पानी में H⁺ देता है और base OH⁻. pH = −log[H⁺]. 25°C पर pH 7 neutral है. Acid और base मिलकर salt और पानी बनाते हैं.",
+"Brønsted-Lowry: acid proton देता है, base proton लेता है. Lewis: acid electron pair लेता है, base देता है. इसीलिए BF₃ Lewis acid है."],
+qa:[["ph","pH = −log[H⁺]. 25°C पर 7 से कम acidic, 7 से ज़्यादा basic."],["lewis","Lewis acid electron pair लेता है, जैसे BF₃."],["litmus","Acid नीले litmus को लाल, और base लाल litmus को नीला करता है."]],
+quiz:["25°C पर pH 3 वाला घोल acid है या base?",["acid","एसिड","अम्ल"]]}};
+const $=id=>document.getElementById(id);let asked=false,run=0;
+for(const k in T)$('topic').add(new Option(k));
+const cur=()=>T[$('topic').value];
+function stop(){run++;window.speechSynthesis&&speechSynthesis.cancel();$('t').className=$('s').className=''}
+function say(x){$('text').textContent=x;speak(x)}
+function speak(x){stop();if(!window.speechSynthesis)return;const me=run;
+ const a=x.match(/[^.?!]+(\.(?=\d)[^.?!]+)*[.?!]*/g)||[x];
+ a.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='hi-IN';const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v)u.voice=v;
+ u.onstart=()=>{if(me===run)$('t').className='talk'};if(i===a.length-1)u.onend=()=>{if(me===run)$('t').className=''};speechSynthesis.speak(u)})}
+function show(){asked=false;stop();$('pic').innerHTML=cur().pic;$('text').textContent=cur().l[$('level').value]}
+function answer(){const q=$('q').value.trim().toLowerCase();if(!q)return;$('q').value='';
+ if(asked){asked=false;const ok=(q.match(/[a-z0-9\u0900-\u097f]+/g)||[]).some(w=>cur().quiz[1].includes(w));return say(ok?'शाबाश Bittu, बिल्कुल सही!':'नहीं Bittu, सही जवाब है '+cur().quiz[1][0]+'.')}
+ const hit=cur().qa.find(a=>q.split(/\W+/).includes(a[0])||(a[0].length>3&&q.includes(a[0])));
+ say(hit?hit[1]:'Bittu, इसका जवाब offline notes में नहीं है. इसे लिख लो, बाद में देखेंगे.')}
+$('topic').onchange=$('level').onchange=show;
+$('play').onclick=()=>speak($('text').textContent);$('stop').onclick=stop;
+$('quiz').onclick=()=>{asked=true;say(cur().quiz[0])};
+$('send').onclick=answer;
+$('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const no=()=>{$('text').textContent='Mic yahan nahi chala. Keyboard ka mic ya typing use karo.'};
+ if(!R)return no();stop();const r=new R();r.lang='en-IN';r.onstart=()=>$('s').className='talk';r.onend=()=>$('s').className='';r.onerror=no;
+ r.onresult=e=>{$('q').value=e.results[0][0].transcript;answer()};r.start()};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{$('voice').length=1;speechSynthesis.getVoices().filter(v=>/^(hi|en[-_]IN)/.test(v.lang)).forEach(v=>$('voice').add(new Option(v.name)))};
+window.speechSynthesis&&speechSynthesis.onvoiceschanged();
+show();
+</script></body></html>
