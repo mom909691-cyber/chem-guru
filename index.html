@@ -27,7 +27,7 @@ details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{ba
 <div id="bb">Upar se topic chuno ☝️</div>
 <div id="s"><svg viewBox="0 0 100 100"><path d="M20 100Q24 70 50 70T80 100" fill="#1c7ed6"/><circle cx="50" cy="45" r="23" fill="#d9a077"/><path d="M26 45Q22 15 52 19Q78 18 74 45Q62 28 26 45" fill="#1f1410"/><circle cx="42" cy="45" r="2.5"/><circle cx="58" cy="45" r="2.5"/><ellipse cx="50" cy="57" rx="6" ry="2" fill="#7a1f2b"/></svg>Bittu</div>
 </div>
-<div class="row"><button id="prev">◀</button><button id="play">🔊 Suno</button><button id="stop">⏹</button><button id="next">Aage ▶</button><button id="quiz">Ma’am sawal poochho</button></div>
+<div class="row"><button id="prev">◀</button><button id="play">🔊 Suno</button><button id="stop">⏹</button><button id="next">Aage ▶</button><button id="quiz">Ma’am sawal poochho</button><button id="qz2">📝 Quiz</button></div>
 <details><summary>⚙ Awaaz, sawal, quiz</summary><div class="row"><select id="voice"><option value="">Default awaaz</option></select><select id="tone"><option value="1.15">Patli</option><option value="1" selected>Normal</option><option value="0.8">Bhaari</option></select><select id="rate"><option value=".8">Dheere</option><option value=".95" selected>Normal</option><option value="1.2">Tez</option></select></div>
 <div class="row"><input id="q" placeholder="Bittu ka sawal ya jawab"><button id="mic">🎤</button><button id="send">Bhejo</button></div></details></div>
 <script>
@@ -135,6 +135,44 @@ T["Thermochemistry"]={pic:'',st:[
 qa:[["hess","Hess का नियम: reaction का delta H रास्ते पर नहीं, सिर्फ़ शुरू और अंत पर निर्भर करता है."],["exothermic","Exothermic reaction गर्मी छोड़ती है और उसका delta H ऋणात्मक होता है."],["kirchhoff","Kirchhoff का समीकरण: delta H दो temperatures पर delta Cp गुणा temperature अंतर से जुड़ा है."]],
 qz:["Exothermic reaction में delta H धनात्मक होता है या ऋणात्मक?",["ऋणात्मक","negative","नेगेटिव","माइनस","minus"]]};
 
+const QB={
+"Atomic structure":[
+["3p orbital में radial nodes कितने होते हैं?",["0","1","2","3"],1,"Radial nodes बराबर n माइनस l माइनस एक. 3p में n तीन और l एक है, तो तीन माइनस एक माइनस एक, यानी एक."],
+["Chromium (Z = 24) का सही electronic configuration कौन सा है?",["[Ar] 3d⁴ 4s²","[Ar] 3d⁵ 4s¹","[Ar] 3d⁶","[Ar] 4s² 4p⁴"],1,"आधा भरा d subshell ज़्यादा stable होता है, इसलिए एक electron 4s से 3d में चला जाता है, और configuration 3d पाँच 4s एक बनता है."]],
+"Mole concept":[
+["9 g पानी में अणुओं की संख्या कितनी होगी? (H₂O = 18)",["6.022 × 10²³","3.011 × 10²³","1.204 × 10²⁴","9.0 × 10²³"],1,"नौ भाग अठारह बराबर आधा mole. आधा mole में आधा गुणा Avogadro संख्या, यानी तीन दशमलव शून्य एक एक गुणा दस की घात तेईस अणु."],
+["Molality temperature बदलने पर क्यों नहीं बदलती?",["यह volume पर आधारित है","यह solvent के mass पर आधारित है","यह pressure पर आधारित है","यह mole fraction के बराबर है"],1,"Molality में moles को kilogram solvent से भाग देते हैं. Mass temperature से नहीं बदलता, पर volume बदल जाता है, इसलिए molarity बदलती है."]],
+"Acids and bases":[
+["0.01 M HCl का pH कितना है?",["1","2","3","12"],1,"HCl पूरी तरह टूटता है, तो H plus की concentration शून्य दशमलव शून्य एक, यानी दस की घात माइनस दो. pH बराबर माइनस log, यानी दो."],
+["इनमें Lewis acid कौन सा है?",["BF₃","NH₃","OH⁻","H₂O"],0,"Lewis acid electron pair लेता है. BF₃ में boron का octet अधूरा है, इसलिए वह electron pair स्वीकार करता है."]],
+"Gas laws":[
+["27°C की गैस का volume constant pressure पर दोगुना करने के लिए temperature कितना करना होगा?",["54°C","327°C","600°C","127°C"],1,"Charles के नियम में temperature kelvin में लेते हैं. सत्ताईस डिग्री यानी तीन सौ kelvin. Volume दोगुना करने के लिए छह सौ kelvin चाहिए, जो तीन सौ सत्ताईस डिग्री celsius है."],
+["Hydrogen और oxygen के diffusion का rate अनुपात कितना है?",["1 : 4","4 : 1","2 : 1","16 : 1"],1,"Graham के नियम से rate उल्टा आनुपातिक है molar mass के वर्गमूल के. बत्तीस भाग दो का वर्गमूल चार है, इसलिए hydrogen चार गुना तेज़ फैलती है."],
+["Van der Waals गैस का critical volume कितना होता है?",["b","2b","3b","8b"],2,"Critical constants में V c बराबर तीन b होता है, P c बराबर a भाग सत्ताईस b वर्ग और T c बराबर आठ a भाग सत्ताईस R b."]],
+"First law":[
+["Ideal gas के isothermal expansion में ΔU कितना होता है?",["शून्य","q के बराबर","w के बराबर","−w के बराबर"],0,"Ideal गैस की ऊर्जा सिर्फ़ temperature पर निर्भर करती है. Temperature स्थिर है तो delta U शून्य होता है."],
+["N₂ + 3H₂ → 2NH₃ में ΔH − ΔU का मान क्या होगा?",["+2RT","−2RT","0","−4RT"],1,"Delta H बराबर delta U जोड़ delta n g गुणा R T. यहाँ gaseous moles चार से घटकर दो हुए, तो delta n g बराबर माइनस दो."]],
+"Second law and entropy":[
+["500 K और 300 K के बीच चलने वाले Carnot engine की efficiency कितनी है?",["20%","40%","60%","80%"],1,"Efficiency बराबर एक माइनस T ठंडा भाग T गर्म, यानी एक माइनस तीन सौ भाग पाँच सौ, जो शून्य दशमलव चार, यानी चालीस प्रतिशत है."],
+["अपने आप होने वाली क्रिया में universe की कुल entropy का परिवर्तन कैसा होता है?",["शून्य से ज़्यादा","शून्य से कम","हमेशा शून्य","हमेशा स्थिर"],0,"दूसरे नियम के अनुसार spontaneous क्रिया में system और surroundings की entropy का जोड़ हमेशा बढ़ता है."]],
+"Free energy":[
+["ΔH धनात्मक और ΔS धनात्मक हो तो क्रिया कब spontaneous होगी?",["हर temperature पर","ऊँचे temperature पर","नीचे temperature पर","कभी नहीं"],1,"Delta G बराबर delta H माइनस T delta S. ऊँचे T पर T delta S बड़ा हो जाता है और delta G ऋणात्मक हो जाता है."],
+["K = 1 होने पर ΔG° कितना होगा?",["शून्य","धनात्मक","ऋणात्मक","अनंत"],0,"Delta G standard बराबर माइनस R T ln K. K एक है तो ln K शून्य होता है, इसलिए delta G standard भी शून्य."]],
+"Basic terms":[
+["Isolated system में किसका आदान-प्रदान नहीं होता?",["सिर्फ़ पदार्थ का","सिर्फ़ ऊर्जा का","पदार्थ और ऊर्जा दोनों का","किसी का भी होता है"],2,"Isolated system में न पदार्थ आता जाता है और न ऊर्जा. Closed में सिर्फ़ ऊर्जा आ जा सकती है."],
+["इनमें extensive property कौन सी है?",["Pressure","Temperature","Volume","Density"],2,"Extensive property मात्रा के साथ बदलती है. Volume दोगुना पदार्थ में दोगुना हो जाता है, जबकि temperature, pressure और density पर मात्रा का असर नहीं पड़ता."]],
+"Thermochemistry":[
+["Hess का नियम किस पर आधारित है?",["ऊर्जा संरक्षण (पहला नियम)","दूसरा नियम","तीसरा नियम","Zeroth नियम"],0,"Enthalpy state function है, यानी ऊर्जा संरक्षण से उसका बदलाव रास्ते पर निर्भर नहीं करता. यही Hess का नियम है."],
+["C + O₂ → CO₂ का ΔH −393.5 और C + ½O₂ → CO का −110.5 kJ है. तो CO + ½O₂ → CO₂ का ΔH क्या होगा?",["−504.0","−283.0","+283.0","−393.5"],1,"Hess के नियम से माइनस तीन सौ तिरानवे दशमलव पाँच में से माइनस एक सौ दस दशमलव पाँच घटाओ. जवाब माइनस दो सौ तिरासी kilojoule आता है."]]};
+let qs=[],qi=0,sc=0;
+function quiz(){stop();if(!cur||!QB[cur]){say('Bittu, इस topic का quiz अभी नहीं बना है.');return}qs=QB[cur];qi=0;sc=0;showQ()}
+function showQ(){const b=$('bb');if(qi>=qs.length){b.innerHTML='<h3>Quiz पूरा 🎉</h3>स्कोर: '+sc+'/'+qs.length;speak('शाबाश Bittu! '+qs.length+' में से '+sc+' जवाब सही हैं.');return}
+ const [q,o,c,e]=qs[qi];b.innerHTML='<h3>📝 '+cur+' · '+(qi+1)+'/'+qs.length+'</h3>'+q;
+ o.forEach((t,i)=>{const x=document.createElement('button');x.textContent=t;x.style.cssText='display:block;width:100%;margin:6px 0;text-align:left;font:inherit;color:#f4f4e8';
+  x.onclick=()=>{[...b.querySelectorAll('button')].forEach((y,j)=>{y.disabled=true;if(j===c)y.style.background='#2b8a3e'});if(i!==c)x.style.background='#c92a2a';else sc++;
+   const d=document.createElement('div');d.style.cssText='color:#9be7ff;margin-top:8px';d.textContent=(i===c?'सही! ':'ग़लत. सही जवाब: '+o[c]+'. ')+e;b.append(d);
+   const n=document.createElement('button');n.textContent='अगला ▶';n.style.cssText='margin-top:8px;color:#f4f4e8';n.onclick=()=>{qi++;showQ()};b.append(n);speak(d.textContent)};b.append(x)})}
+
 const C={
 "Physical Chemistry":{
 "Gaseous state":"Gas laws,Kinetic theory of gases,Real gases,Liquefaction of gases",
@@ -224,6 +262,7 @@ $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecog
  if(!R)return no();stop();const r=new R();r.lang='hi-IN';r.onstart=()=>$('s').className='talk';r.onend=()=>$('s').className='';r.onerror=no;r.onresult=e=>{$('q').value=e.results[0][0].transcript;answer()};r.start()};
 function vs(){$('voice').length=1;speechSynthesis.getVoices().filter(v=>/^(hi|en[-_]IN)/.test(v.lang)).forEach(v=>$('voice').add(new Option(v.name)))}
 if(window.speechSynthesis){vs();speechSynthesis.onvoiceschanged=vs}
+$('qz2').onclick=quiz;
 build();
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
 $('inst').onclick=async()=>{if(dp){dp.prompt();dp=null}else{$('ih').hidden=false;$('ih').textContent='Chrome में ऊपर ⋮ मेनू दबाओ, फिर "Install app" या "Add to Home screen" चुनो. अगर यह नहीं दिखे तो साइट को एक बार reload करके फिर कोशिश करो.'}};
