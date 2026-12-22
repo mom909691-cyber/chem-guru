@@ -4,11 +4,11 @@
 <title>Chem Guru</title>
 <style>
 :root{color-scheme:light dark}
-body{margin:auto;max-width:640px;padding:12px;font:17px/1.5 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
+body{margin:auto;max-width:900px;padding:12px;font:17px/1.5 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
 button,select,input{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid #00897b;background:transparent;color:inherit}
 select option{color:#000;background:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}input{flex:1;min-width:0}
-#room{display:flex;align-items:end;gap:6px}#room>div{text-align:center;font-size:14px;width:84px}#room svg{width:84px}
-#bb{flex:1;background:#1f4d3a;border:8px solid #8b5a2b;border-radius:8px;color:#f4f4e8;font:22px/1.6 "Comic Sans MS","Segoe Print",cursive;padding:10px;min-height:190px}
+#room{display:grid;grid-template-areas:"bb bb" "t s";grid-template-columns:1fr 1fr;gap:6px}#room>div{text-align:center;font-size:13px;width:64px}#room svg{width:64px}#t{grid-area:t}#s{grid-area:s;justify-self:end}#cls:fullscreen{background:light-dark(#eef6f4,#0c1f22);overflow:auto;padding:10px}
+#bb{grid-area:bb;background:#1f4d3a;border:8px solid #8b5a2b;border-radius:8px;color:#f4f4e8;font:var(--fs,22px)/1.6 "Comic Sans MS","Segoe Print",cursive;padding:10px;min-height:60vh}
 #bb h3{margin:0 0 4px;color:#ffe66d}#bb svg{width:100%;background:#fff;border-radius:6px;margin-top:6px;font:14px system-ui}
 .talk{animation:t .4s infinite alternate}@keyframes t{to{transform:translateY(-6px)}}
 details{margin:6px 0;border:1px solid #00897b;border-radius:10px;padding:6px 10px}summary{font-weight:700;cursor:pointer}
@@ -19,6 +19,7 @@ details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{ba
 <div id="list"></div></div>
 <div id="cls" hidden><button id="back">← Wapas</button>
 <h3 id="now"></h3>
+<div class="row"><button id="sm">A−</button><button id="bgr">A+</button><button id="fsb">⛶ Poori screen</button></div>
 <div id="room">
 <div id="t"><svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="12" fill="#2b1b17"/><circle cx="50" cy="42" r="28" fill="#2b1b17"/><path d="M18 100Q22 68 50 68T82 100" fill="#c2255c"/><circle cx="50" cy="45" r="22" fill="#e8b48c"/><circle cx="41" cy="42" r="2"/><circle cx="59" cy="42" r="2"/><ellipse cx="50" cy="56" rx="6" ry="2" fill="#7a1f2b"/></svg>Rachana ma’am</div>
 <div id="bb">Upar se topic chuno ☝️</div>
@@ -51,6 +52,21 @@ st:[{b:["नींबू → acid 🍋","साबुन → base 🧼","litmus:
 qa:[["ph","pH बराबर माइनस log H plus. पच्चीस डिग्री पर सात से कम acidic और सात से ज़्यादा basic."],["lewis","Lewis acid electron pair लेता है, जैसे BF₃."],["litmus","Acid नीले litmus को लाल करता है और base लाल litmus को नीला."]],
 qz:["पच्चीस डिग्री पर pH तीन वाला घोल acid है या base?",["acid","एसिड","अम्ल"]]}};
 // ===== SAARE TOPICS (M.Sc. tak) =====
+
+const X={
+"Atomic structure":[
+{lv:"BSc",b:["Bohr: Eₙ = −13.6/n² eV","1/λ = R(1/n₁² − 1/n₂²)","Aufbau, Hund, Pauli","Cr, Cu: exception"],s:"अब degree level. Bohr ने कहा कि hydrogen में electron की energy होती है माइनस तेरह दशमलव छह भाग n का वर्ग, electron volt में. जब electron ऊपर के level से नीचे गिरता है तो light निकलती है, और उसका wavelength Rydberg formula से मिलता है. पर Bohr model सिर्फ hydrogen जैसे एक electron वाले atom पर चलता है. Multi-electron atom में electrons भरने के तीन नियम हैं. Aufbau: कम energy वाला orbital पहले भरो, यानी n प्लस l जिसका कम हो. Hund: बराबर energy वाले orbitals में पहले अकेले electron भरो. Pauli: एक orbital में सिर्फ दो electrons, उल्टे spin के. और exceptions याद रखना: chromium का configuration 3d⁵ 4s¹ है और copper का 3d¹⁰ 4s¹, क्योंकि आधा भरा और पूरा भरा d subshell ज़्यादा stable होता है."},
+{lv:"MSc",b:["Ĥψ = Eψ","H atom: Eₙ ∝ −1/n²","radial nodes = n−l−1","angular nodes = l","degeneracy = n²"],s:"अब Master's level. Schrödinger equation है H hat psi बराबर E psi. Hydrogen atom के लिए इसे spherical coordinates में हल करते हैं, और ψ को radial भाग गुणा angular भाग में तोड़ देते हैं. Boundary conditions लगाने से quantum numbers अपने आप निकलते हैं, किसी ने ऊपर से नहीं थोपे. Nodes का हिसाब याद रखो: radial nodes होते हैं n माइनस l माइनस एक, और angular nodes होते हैं l. Hydrogen में एक n वाले सारे orbitals की energy बराबर होती है, यानी degeneracy n वर्ग. Spin सहित यह दो n वर्ग हो जाती है. Probability मिलती है ψ के वर्ग से, और radial distribution function चार pi r वर्ग ψ वर्ग देता है."},
+{lv:"MSc",b:["Z_eff = Z − σ","Slater's rules","Hartree–Fock (approx.)","Term symbol ²ˢ⁺¹L_J"],s:"आख़िरी हिस्सा: बहुत सारे electrons वाले atom. वहाँ electrons एक दूसरे को screen करते हैं, इसलिए electron को nucleus का पूरा charge नहीं दिखता. उसे effective nuclear charge कहते हैं, Z eff बराबर Z माइनस sigma. Slater के नियमों से sigma का अंदाज़ा लगाते हैं. Equation exactly हल नहीं हो सकती क्योंकि electron-electron repulsion है, इसलिए Hartree-Fock जैसे approximation लगते हैं. Orbital और spin angular momentum जुड़कर term symbol बनाते हैं, जैसे carbon का ground state ³P. Spectroscopy में यही term symbols काम आते हैं."}],
+"Mole concept":[
+{lv:"BSc",b:["M = n/V(L)","m = n/kg solvent","X₁ = n₁/Σn","m temperature पर निर्भर नहीं","% yield = actual/theoretical × 100"],s:"Degree level पर concentration के कई तरीके आते हैं. Molarity बराबर moles भाग litre में घोल का volume. Molality बराबर moles भाग kilogram में solvent. Mole fraction बराबर उस पदार्थ के moles भाग कुल moles. फ़र्क समझो: molarity temperature बदलने पर बदल जाती है क्योंकि volume बदलता है, पर molality नहीं बदलती क्योंकि mass वही रहता है. Reaction में percent yield बराबर असली मिली मात्रा भाग सैद्धांतिक मात्रा गुणा सौ. और empirical formula निकालने के लिए percentage को atomic mass से भाग दो, फिर सबसे छोटे number से भाग देकर सरल अनुपात बनाओ."},
+{lv:"MSc",b:["N_A = 6.02214076×10²³ (exact)","Vₘ = RT/p","STP 1 bar: 22.71 L","1 atm, 0°C: 22.41 L"],s:"Master's level पर definition पर ध्यान जाता है. 2019 से SI में Avogadro constant को exactly छह दशमलव शून्य दो दो एक चार शून्य सात छह गुणा दस की घात तेईस तय कर दिया गया है. यानी mole अब carbon-12 के gram पर नहीं, इस fixed संख्या पर टिका है. Ideal gas का molar volume है R T भाग p. Zero degree और एक atmosphere पर यह बाईस दशमलव चार एक litre है. पर IUPAC का STP, यानी zero degree और एक bar, उसमें यह बाईस दशमलव सात एक litre है. इसलिए exam में पूछा जाए तो देख लेना कि कौन सा pressure दिया है. Real gases में यह value थोड़ी अलग होती है."},
+{lv:"MSc",b:["औसत M = Σ(abundance × mass)","Cl: 75.8% ³⁵Cl, 24.2% ³⁷Cl","→ लगभग 35.5","Mass spectrometer से abundance"],s:"आख़िर में एक सवाल: periodic table में chlorine का atomic mass पैंतीस दशमलव पाँच क्यों है, पूरी संख्या क्यों नहीं? क्योंकि प्रकृति में chlorine के दो isotopes मिलते हैं, Cl पैंतीस लगभग पचहत्तर दशमलव आठ प्रतिशत और Cl सैंतीस लगभग चौबीस दशमलव दो प्रतिशत. औसत mass निकलता है abundance गुणा mass का जोड़, जो लगभग पैंतीस दशमलव पाँच आता है. यह abundance mass spectrometer से नापी जाती है, जहाँ ions को magnetic field में उनके m भाग z के हिसाब से अलग किया जाता है. इसी वजह से molar mass हमेशा औसत वाला लेते हैं."}],
+"Acids and bases":[
+{lv:"BSc",b:["Kw = 10⁻¹⁴ (25°C)","pH + pOH = 14","कमज़ोर acid: pH ≈ ½(pKa − log C)","Buffer: pH = pKa + log([A⁻]/[HA])"],s:"Degree level पर हम acid की ताकत को number में नापते हैं. पानी का ionic product Kw है दस की घात माइनस चौदह, पच्चीस डिग्री पर. इसलिए pH जोड़ pOH बराबर चौदह. Weak acid की ताकत Ka से नापते हैं, और pKa बराबर माइनस log Ka. Pka जितना छोटा, acid उतना मज़बूत. Weak acid का pH लगभग आधा गुणा pKa माइनस log C आता है. और buffer वह घोल है जो थोड़ा acid या base मिलाने पर भी pH को लगभग वही रखता है. उसका pH निकालते हैं Henderson-Hasselbalch से: pH बराबर pKa जोड़ log salt भाग acid."},
+{lv:"MSc",b:["Leveling effect","Superacid: H₀ < −12","HSAB: hard–hard, soft–soft","Acid = LUMO, Base = HOMO"],s:"Master's level. पहला: leveling effect. पानी में कोई भी strong acid पूरी तरह टूटकर H₃O plus बना देता है, इसलिए पानी में HCl और HClO₄ बराबर मज़बूत दिखते हैं. फ़र्क देखने के लिए acetic acid जैसा कमज़ोर solvent लेना पड़ता है. दूसरा: superacids, जो सौ प्रतिशत sulfuric acid से भी ज़्यादा acidic हैं, यानी Hammett acidity function माइनस बारह से भी कम. तीसरा: Pearson का HSAB सिद्धांत. Hard acid, यानी छोटा और ज़्यादा charge वाला, hard base से अच्छा बंधता है, और soft acid soft base से. और Lewis की सोच को molecular orbital में बदलें तो acid का LUMO, base के HOMO से electrons लेता है."},
+{lv:"MSc",b:["आधा equivalence: pH = pKa","Weak acid + strong base: equivalence पर pH > 7","Polyprotic: Ka₁ ≫ Ka₂"],s:"आख़िरी हिस्सा: titration curve. Weak acid को strong base से titrate करो तो आधे equivalence point पर acid और उसका salt बराबर होते हैं, इसलिए वहाँ pH बराबर pKa होता है. यही pKa नापने का सबसे अच्छा तरीका है. Equivalence point पर pH सात से ज़्यादा आता है, क्योंकि बना हुआ salt पानी से hydrolyse होकर थोड़ा base बनाता है. और phosphoric acid जैसे polyprotic acid में हर proton की अलग Ka होती है, और पहली Ka दूसरी से बहुत ज़्यादा होती है, इसलिए curve में कई छलाँगें दिखती हैं."}]};
+for(const k in T){T[k].st.forEach((x,i)=>x.lv=['School','School','BSc'][i]);T[k].st.push(...X[k])}
 const C={
 "Physical Chemistry":{
 "Gaseous state":"Gas laws,Kinetic theory of gases,Real gases,Liquefaction of gases",
@@ -115,8 +131,10 @@ function build(f){const L=$('list');L.innerHTML='';f=(f||'').toLowerCase();
   if(n){d.open=!!f;L.append(d)}}}
 function board(){const t=T[cur];$('now').textContent=cur;
  if(!t){$('bb').innerHTML='<h3>'+cur+'</h3>Is topic ka lesson abhi nahi bana hai. ✓ wale topics abhi padh sakte ho. Wapas jaakar unhe chuno.';return}
- const s=t.st[si];$('bb').innerHTML='<h3>'+cur+' · '+(si+1)+'/'+t.st.length+'</h3>'+s.b.map(x=>'• '+x).join('<br>')+(si===0?t.pic:'');}
+ const s=t.st[si];$('bb').innerHTML='<h3>'+cur+' · '+s.lv+' · '+(si+1)+'/'+t.st.length+'</h3>'+s.b.map(x=>'• '+x).join('<br>')+(si===0?t.pic:'');}
 function openT(n){cur=n;si=0;asked=false;$('home').hidden=true;$('cls').hidden=false;scrollTo(0,0);board();if(T[n])speak(T[n].st[0].s)}
+let fz=22;const sf=d=>{fz=Math.max(14,Math.min(40,fz+d));document.documentElement.style.setProperty('--fs',fz+'px')};$('sm').onclick=()=>sf(-3);$('bgr').onclick=()=>sf(3);
+$('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():$('cls').requestFullscreen()}catch(e){}};
 $('back').onclick=()=>{stop();$('cls').hidden=true;$('home').hidden=false};
 function stop(){run++;window.speechSynthesis&&speechSynthesis.cancel();$('t').className=$('s').className=''}
 function speak(x){stop();if(!window.speechSynthesis)return;const me=run;
