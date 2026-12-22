@@ -8,7 +8,7 @@
 body{margin:auto;max-width:900px;padding:12px;font:17px/1.5 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
 button,select,input{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid #00897b;background:transparent;color:inherit}
 select option{color:#000;background:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}input{flex:1;min-width:0}
-#room{display:grid;grid-template-areas:"bb bb" "t s";grid-template-columns:1fr 1fr;gap:6px}#room>div{text-align:center;font-size:13px;width:64px}#room svg{width:64px}#t{grid-area:t}#s{grid-area:s;justify-self:end}#cls:fullscreen{background:light-dark(#eef6f4,#0c1f22);overflow:auto;padding:10px}
+#room{display:grid;grid-template-areas:"bb bb" "t s";grid-template-columns:1fr 1fr;gap:6px}#room>div{text-align:center;font-size:13px;width:64px}#room svg{width:64px}#room>#bb{width:100%;font-size:var(--fs,22px);text-align:left;min-height:68vh;box-sizing:border-box}body{padding:6px}#room{gap:6px}#t{grid-area:t}#s{grid-area:s;justify-self:end}#cls:fullscreen{background:light-dark(#eef6f4,#0c1f22);overflow:auto;padding:10px}
 #bb{grid-area:bb;background:#1f4d3a;border:8px solid #8b5a2b;border-radius:8px;color:#f4f4e8;font:var(--fs,22px)/1.6 "Comic Sans MS","Segoe Print",cursive;padding:10px;min-height:60vh}
 #bb h3{margin:0 0 4px;color:#ffe66d}#bb svg{width:100%;background:#fff;border-radius:6px;margin-top:6px;font:14px system-ui}
 .talk{animation:t .4s infinite alternate}@keyframes t{to{transform:translateY(-6px)}}
