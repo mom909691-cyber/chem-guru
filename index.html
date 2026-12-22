@@ -12,20 +12,21 @@ select option{color:#000;background:#fff}.row{display:flex;gap:8px;flex-wrap:wra
 #bb h3{margin:0 0 4px;color:#ffe66d}#bb svg{width:100%;background:#fff;border-radius:6px;margin-top:6px;font:14px system-ui}
 .talk{animation:t .4s infinite alternate}@keyframes t{to{transform:translateY(-6px)}}
 details{margin:6px 0;border:1px solid #00897b;border-radius:10px;padding:6px 10px}summary{font-weight:700;cursor:pointer}
-details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{background:#00897b44}
+details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{background:#00897b44}[hidden]{display:none!important}details details{margin-left:8px;border-color:#00897b88}
 </style></head><body>
-<h2>⚗️ Chem Guru</h2>
+<div id="home"><h2>⚗️ Chem Guru</h2>
 <input id="find" placeholder="🔍 Topic dhoondo" style="width:100%;box-sizing:border-box">
-<div id="list"></div>
-<h3 id="now">Topic chuno</h3>
+<div id="list"></div></div>
+<div id="cls" hidden><button id="back">← Wapas</button>
+<h3 id="now"></h3>
 <div id="room">
 <div id="t"><svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="12" fill="#2b1b17"/><circle cx="50" cy="42" r="28" fill="#2b1b17"/><path d="M18 100Q22 68 50 68T82 100" fill="#c2255c"/><circle cx="50" cy="45" r="22" fill="#e8b48c"/><circle cx="41" cy="42" r="2"/><circle cx="59" cy="42" r="2"/><ellipse cx="50" cy="56" rx="6" ry="2" fill="#7a1f2b"/></svg>Rachana ma’am</div>
 <div id="bb">Upar se topic chuno ☝️</div>
 <div id="s"><svg viewBox="0 0 100 100"><path d="M20 100Q24 70 50 70T80 100" fill="#1c7ed6"/><circle cx="50" cy="45" r="23" fill="#d9a077"/><path d="M26 45Q22 15 52 19Q78 18 74 45Q62 28 26 45" fill="#1f1410"/><circle cx="42" cy="45" r="2.5"/><circle cx="58" cy="45" r="2.5"/><ellipse cx="50" cy="57" rx="6" ry="2" fill="#7a1f2b"/></svg>Bittu</div>
 </div>
 <div class="row"><button id="prev">◀</button><button id="play">🔊 Suno</button><button id="stop">⏹</button><button id="next">Aage ▶</button><button id="quiz">Ma’am sawal poochho</button></div>
-<div class="row"><select id="voice"><option value="">Default awaaz</option></select><select id="tone"><option value="1.15">Patli</option><option value="1" selected>Normal</option><option value="0.8">Bhaari</option></select><select id="rate"><option value=".8">Dheere</option><option value=".95" selected>Normal</option><option value="1.2">Tez</option></select></div>
-<div class="row"><input id="q" placeholder="Bittu ka sawal ya jawab"><button id="mic">🎤</button><button id="send">Bhejo</button></div>
+<details><summary>⚙ Awaaz, sawal, quiz</summary><div class="row"><select id="voice"><option value="">Default awaaz</option></select><select id="tone"><option value="1.15">Patli</option><option value="1" selected>Normal</option><option value="0.8">Bhaari</option></select><select id="rate"><option value=".8">Dheere</option><option value=".95" selected>Normal</option><option value="1.2">Tez</option></select></div>
+<div class="row"><input id="q" placeholder="Bittu ka sawal ya jawab"><button id="mic">🎤</button><button id="send">Bhejo</button></div></details></div>
 <script>
 const $=id=>document.getElementById(id);
 const sv=b=>'<svg viewBox="0 0 320 130" fill="#111">'+b+'</svg>';
@@ -51,21 +52,72 @@ qa:[["ph","pH बराबर माइनस log H plus. पच्चीस ड
 qz:["पच्चीस डिग्री पर pH तीन वाला घोल acid है या base?",["acid","एसिड","अम्ल"]]}};
 // ===== SAARE TOPICS (M.Sc. tak) =====
 const C={
-"Basic Chemistry":"Matter and its states,Atomic structure,Mole concept,Stoichiometry,Chemical equations,Periodic table,Chemical bonding,Redox reactions,Acids and bases,Solutions,Gas laws,Water and hardness,Metals and non-metals,Carbon and its compounds,Everyday chemistry,Environmental chemistry",
-"Physical Chemistry":"Thermodynamics,Thermochemistry,Entropy and free energy,Chemical equilibrium,Ionic equilibrium,Chemical kinetics,Electrochemistry,Surface chemistry,Colloids,Phase rule,Kinetic theory of gases,Real gases,Colligative properties,Quantum chemistry,Schrodinger equation,Molecular spectroscopy,Photochemistry,Statistical thermodynamics,Solid state,Nuclear chemistry,Adsorption isotherms,Polymer physical chemistry",
-"Inorganic Chemistry":"Periodic properties,s-block elements,p-block elements,d-block elements,f-block elements,Coordination compounds,Crystal field theory,Ligand field theory,Molecular orbital theory,VSEPR theory,Hybridization,Acid-base theories,Metallurgy,Organometallic chemistry,Bioinorganic chemistry,Inorganic reaction mechanisms,Cluster compounds,Noble gases,Hydrogen and hydrides,Solid state inorganic chemistry,Magnetic properties,Electronic spectra of complexes,Catalysis,Main group chemistry",
-"Organic Chemistry":"Nomenclature of organic compounds,Isomerism,Stereochemistry,Electronic effects,Reaction intermediates,Alkanes,Alkenes,Alkynes,Aromatic compounds,Alkyl halides,Alcohols and phenols,Ethers,Aldehydes and ketones,Carboxylic acids,Amines,Carbohydrates,Amino acids and proteins,Lipids,Nucleic acids,Polymers,Name reactions,Reagents in organic synthesis,Pericyclic reactions,Photochemistry of organic compounds,Retrosynthesis,Heterocyclic chemistry,Natural products,Terpenoids,Alkaloids,Steroids,Vitamins,Dyes,Drugs and medicinal chemistry,Green chemistry,Organic reaction mechanisms,SN1 and SN2,Elimination reactions,Carbanions and carbocations,Asymmetric synthesis,Organometallic reagents",
-"Analytical Chemistry":"Errors and statistics,Titrations,Gravimetric analysis,Chromatography,UV-Visible spectroscopy,IR spectroscopy,NMR spectroscopy,Mass spectrometry,Atomic absorption,Electroanalytical methods,Thermal analysis,Solvent extraction,X-ray diffraction,Qualitative analysis",
-"Advanced and Applied":"Nanochemistry,Supramolecular chemistry,Materials chemistry,Biochemistry,Enzyme kinetics,Computational chemistry,Industrial chemistry,Petrochemistry,Fuel cells and batteries,Corrosion,Group theory,Symmetry and point groups,Radiochemistry,Medicinal chemistry,Agrochemistry,Food chemistry,Forensic chemistry,Polymer chemistry"};
+"Physical Chemistry":{
+"Gaseous state":"Gas laws,Kinetic theory of gases,Real gases,Liquefaction of gases",
+"Thermodynamics":"Basic terms,First law,Thermochemistry,Second law and entropy,Free energy,Third law",
+"Chemical equilibrium":"Law of mass action,Le Chatelier principle,Ionic equilibrium,Buffer solutions",
+"Chemical kinetics":"Rate of reaction,Order and molecularity,Arrhenius equation,Reaction mechanisms",
+"Electrochemistry":"Conductance,Galvanic cells,Nernst equation,Electrolysis,Batteries and fuel cells,Corrosion",
+"Solutions":"Concentration terms,Raoult law,Colligative properties,Osmosis",
+"Phase equilibria":"Phase rule,One component systems,Two component systems",
+"Surface chemistry and colloids":"Adsorption,Catalysis,Colloids,Emulsions",
+"Solid state":"Crystal lattices,Unit cells,Crystal defects,X-ray diffraction",
+"Quantum chemistry":"Black body radiation,Schrodinger equation,Particle in a box,Hydrogen atom,Approximation methods",
+"Molecular spectroscopy":"Rotational spectra,Vibrational spectra,Raman spectra,Electronic spectra",
+"Statistical thermodynamics":"Boltzmann distribution,Partition function",
+"Photochemistry":"Laws of photochemistry,Quantum yield,Photosensitization",
+"Nuclear chemistry":"Radioactivity,Nuclear reactions,Fission and fusion"},
+"Inorganic Chemistry":{
+"Periodic table":"Periodic properties,Ionisation energy,Electronegativity",
+"Chemical bonding":"Ionic bond,Covalent bond,VSEPR theory,Hybridization,Molecular orbital theory",
+"s-block and p-block":"Alkali metals,Alkaline earth metals,Boron family,Carbon family,Nitrogen family,Oxygen family,Halogens,Noble gases",
+"d-block and f-block":"Transition elements,Lanthanoids,Actinoids",
+"Coordination chemistry":"Werner theory,Nomenclature of complexes,Isomerism in complexes,Crystal field theory,Ligand field theory,Electronic spectra of complexes,Magnetic properties",
+"Organometallic chemistry":"18 electron rule,Metal carbonyls,Catalysis by metals",
+"Bioinorganic chemistry":"Haemoglobin,Metalloenzymes,Metal toxicity",
+"Metallurgy":"Ore concentration,Extraction of metals,Refining",
+"Acid-base concepts":"Acids and bases,Lewis theory,HSAB principle",
+"Inorganic reaction mechanisms":"Substitution reactions,Redox reactions of complexes",
+"Symmetry":"Symmetry elements,Point groups,Group theory"},
+"Organic Chemistry":{
+"Basics":"Nomenclature,Isomerism,Electronic effects,Reaction intermediates,Aromaticity",
+"Stereochemistry":"Optical isomerism,R-S configuration,Geometrical isomerism,Conformations",
+"Hydrocarbons":"Alkanes,Alkenes,Alkynes,Benzene and arenes",
+"Functional groups":"Alkyl halides,Alcohols and phenols,Ethers,Aldehydes and ketones,Carboxylic acids,Amines",
+"Reaction mechanisms":"SN1 and SN2,Elimination reactions,Addition reactions,Electrophilic substitution,Rearrangements",
+"Name reactions":"Aldol condensation,Grignard reaction,Cannizzaro reaction,Wittig reaction,Diels-Alder reaction",
+"Pericyclic and photochemistry":"Electrocyclic reactions,Cycloadditions,Sigmatropic shifts,Organic photochemistry",
+"Biomolecules":"Carbohydrates,Amino acids and proteins,Lipids,Nucleic acids,Vitamins",
+"Heterocyclic compounds":"Pyrrole,Furan,Thiophene,Pyridine",
+"Natural products":"Terpenoids,Alkaloids,Steroids",
+"Polymers and dyes":"Polymers,Dyes",
+"Synthesis":"Retrosynthesis,Reagents in organic synthesis,Asymmetric synthesis,Green chemistry,Medicinal chemistry"},
+"Basic Chemistry":{
+"Matter":"Matter and its states,Atomic structure",
+"Calculations":"Mole concept,Stoichiometry,Chemical equations",
+"Acids, bases and salts":"Acids and bases",
+"Everyday chemistry":"Water and hardness,Metals and non-metals,Carbon and its compounds,Environmental chemistry"},
+"Analytical Chemistry":{
+"Basics":"Errors and statistics,Titrations,Gravimetric analysis,Qualitative analysis",
+"Separation":"Chromatography,Solvent extraction",
+"Spectroscopy":"UV-Visible spectroscopy,IR spectroscopy,NMR spectroscopy,Mass spectrometry,Atomic absorption",
+"Other methods":"Electroanalytical methods,Thermal analysis,X-ray diffraction"},
+"Advanced and Applied":{
+"Materials":"Nanochemistry,Supramolecular chemistry,Polymer chemistry",
+"Bio and industry":"Biochemistry,Enzyme kinetics,Industrial chemistry,Petrochemistry,Food chemistry,Forensic chemistry",
+"Computational":"Computational chemistry"}};
 let cur=null,si=0,asked=false,run=0;
 function build(f){const L=$('list');L.innerHTML='';f=(f||'').toLowerCase();
- for(const c in C){const ts=C[c].split(',').filter(x=>x.toLowerCase().includes(f));if(!ts.length)continue;
-  const d=document.createElement('details');d.open=!!f;d.innerHTML='<summary>'+c+' ('+ts.length+')</summary>';
-  ts.forEach(n=>{const b=document.createElement('button');b.textContent=n;if(T[n])b.className='ok';b.onclick=()=>openT(n);d.append(b)});L.append(d)}}
+ for(const br in C){const d=document.createElement('details');let n=0;d.innerHTML='<summary>'+br+'</summary>';
+  for(const ch in C[br]){const ts=C[br][ch].split(',').filter(x=>!f||x.toLowerCase().includes(f));if(!ts.length)continue;n++;
+   const e=document.createElement('details');e.open=!!f;e.innerHTML='<summary>'+ch+'</summary>';
+   ts.forEach(t=>{const b=document.createElement('button');b.textContent=t+(T[t]?' ✓':'');if(T[t])b.className='ok';b.onclick=()=>openT(t);e.append(b)});d.append(e)}
+  if(n){d.open=!!f;L.append(d)}}}
 function board(){const t=T[cur];$('now').textContent=cur;
- if(!t){$('bb').innerHTML='<h3>'+cur+'</h3>Is topic ka lesson abhi nahi bana hai. Hare (✓) topics abhi padh sakte ho.';return}
+ if(!t){$('bb').innerHTML='<h3>'+cur+'</h3>Is topic ka lesson abhi nahi bana hai. ✓ wale topics abhi padh sakte ho. Wapas jaakar unhe chuno.';return}
  const s=t.st[si];$('bb').innerHTML='<h3>'+cur+' · '+(si+1)+'/'+t.st.length+'</h3>'+s.b.map(x=>'• '+x).join('<br>')+(si===0?t.pic:'');}
-function openT(n){cur=n;si=0;asked=false;board();if(T[n])speak(T[n].st[0].s)}
+function openT(n){cur=n;si=0;asked=false;$('home').hidden=true;$('cls').hidden=false;scrollTo(0,0);board();if(T[n])speak(T[n].st[0].s)}
+$('back').onclick=()=>{stop();$('cls').hidden=true;$('home').hidden=false};
 function stop(){run++;window.speechSynthesis&&speechSynthesis.cancel();$('t').className=$('s').className=''}
 function speak(x){stop();if(!window.speechSynthesis)return;const me=run;
  const a=x.match(/[^.?!]+[.?!]*/g)||[x];
