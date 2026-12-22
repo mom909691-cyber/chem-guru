@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chem Guru</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:auto;max-width:640px;padding:12px;font:17px/1.5 system-ui,sans-serif;background:light-dark(#eef6f4,#0c1f22);color:light-dark(#12302e,#e6f5f1)}
+button,select,input{font:inherit;padding:8px 12px;border-radius:10px;border:2px solid #00897b;background:transparent;color:inherit}
+select option{color:#000;background:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}input{flex:1;min-width:0}
+#room{display:flex;align-items:end;gap:6px}#room>div{text-align:center;font-size:14px;width:84px}#room svg{width:84px}
+#bb{flex:1;background:#1f4d3a;border:8px solid #8b5a2b;border-radius:8px;color:#f4f4e8;font:22px/1.6 "Comic Sans MS","Segoe Print",cursive;padding:10px;min-height:190px}
+#bb h3{margin:0 0 4px;color:#ffe66d}#bb svg{width:100%;background:#fff;border-radius:6px;margin-top:6px;font:14px system-ui}
+.talk{animation:t .4s infinite alternate}@keyframes t{to{transform:translateY(-6px)}}
+details{margin:6px 0;border:1px solid #00897b;border-radius:10px;padding:6px 10px}summary{font-weight:700;cursor:pointer}
+details button{margin:3px;padding:4px 9px;border-width:1px;font-size:15px}.ok{background:#00897b44}
+</style></head><body>
+<h2>⚗️ Chem Guru</h2>
+<input id="find" placeholder="🔍 Topic dhoondo" style="width:100%;box-sizing:border-box">
+<div id="list"></div>
+<h3 id="now">Topic chuno</h3>
+<div id="room">
+<div id="t"><svg viewBox="0 0 100 100"><circle cx="50" cy="14" r="12" fill="#2b1b17"/><circle cx="50" cy="42" r="28" fill="#2b1b17"/><path d="M18 100Q22 68 50 68T82 100" fill="#c2255c"/><circle cx="50" cy="45" r="22" fill="#e8b48c"/><circle cx="41" cy="42" r="2"/><circle cx="59" cy="42" r="2"/><ellipse cx="50" cy="56" rx="6" ry="2" fill="#7a1f2b"/></svg>Rachana ma’am</div>
+<div id="bb">Upar se topic chuno ☝️</div>
+<div id="s"><svg viewBox="0 0 100 100"><path d="M20 100Q24 70 50 70T80 100" fill="#1c7ed6"/><circle cx="50" cy="45" r="23" fill="#d9a077"/><path d="M26 45Q22 15 52 19Q78 18 74 45Q62 28 26 45" fill="#1f1410"/><circle cx="42" cy="45" r="2.5"/><circle cx="58" cy="45" r="2.5"/><ellipse cx="50" cy="57" rx="6" ry="2" fill="#7a1f2b"/></svg>Bittu</div>
+</div>
+<div class="row"><button id="prev">◀</button><button id="play">🔊 Suno</button><button id="stop">⏹</button><button id="next">Aage ▶</button><button id="quiz">Ma’am sawal poochho</button></div>
+<div class="row"><select id="voice"><option value="">Default awaaz</option></select><select id="tone"><option value="1.15">Patli</option><option value="1" selected>Normal</option><option value="0.8">Bhaari</option></select><select id="rate"><option value=".8">Dheere</option><option value=".95" selected>Normal</option><option value="1.2">Tez</option></select></div>
+<div class="row"><input id="q" placeholder="Bittu ka sawal ya jawab"><button id="mic">🎤</button><button id="send">Bhejo</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const sv=b=>'<svg viewBox="0 0 320 130" fill="#111">'+b+'</svg>';
+// ===== LESSONS: naya topic jodne ke liye isi format me block likho. b = board par kam likha, s = ma'am ki lambi baat =====
+const T={
+"Atomic structure":{pic:sv('<circle cx="160" cy="65" r="55" fill="none" stroke="#00897b" stroke-width="2"/><circle cx="160" cy="65" r="18" fill="#e8590c"/><circle cx="215" cy="65" r="7" fill="#1c7ed6"/><text x="5" y="20">Nucleus = p + n</text><text x="225" y="50">e⁻</text>'),
+st:[{b:["Atom = छोटा सौर मंडल","बीच में nucleus","बाहर electrons"],s:"Bittu, सोचो एक बड़ा cricket stadium है. उसके ठीक बीच में एक छोटा सा कंचा रखा है. वह कंचा है nucleus. और stadium की दीवारों के पास बहुत हल्के electrons घूम रहे हैं. यानी atom का ज़्यादातर हिस्सा खाली है. समझ आया?"},
+{b:["p⁺ → nucleus","n⁰ → nucleus","e⁻ → बाहर","neutrons = A − Z"],s:"Nucleus में proton होता है, जिस पर positive charge है, और neutron होता है, जिस पर कोई charge नहीं. Electron negative होता है. Z यानी atomic number, मतलब protons की गिनती. A यानी mass number, मतलब protons और neutrons का जोड़. तो neutrons निकालने के लिए A में से Z घटाओ. जैसे sodium में Z ग्यारह और A तेईस है, तो neutrons बारह हुए."},
+{b:["Orbital = e⁻ मिलने की जगह","n, l, m, s","Pauli: दो e⁻ एक जैसे नहीं"],s:"अब ऊपर वाला level. Electron एक गोले में घूमती गेंद नहीं है, वह wave की तरह भी behave करता है. इसलिए हम कहते हैं कि orbital वह जगह है जहाँ electron मिलने की संभावना सबसे ज़्यादा है. हर electron के चार quantum numbers होते हैं: n, l, m और s. और Pauli का नियम कहता है कि एक atom में दो electrons के चारों numbers एक जैसे नहीं हो सकते."}],
+qa:[["proton","Proton positive charge वाला कण है और nucleus में रहता है."],["neutron","Neutron पर कोई charge नहीं होता, वह nucleus में रहता है."],["electron","Electron negative और बहुत हल्का कण है, जो nucleus के बाहर घूमता है."],["orbital","Orbital वह क्षेत्र है जहाँ electron मिलने की probability सबसे ज़्यादा होती है."]],
+qz:["Carbon का Z छह और A बारह है. Neutrons कितने होंगे?",["6","six","छह","छः"]]},
+"Mole concept":{pic:sv('<text x="110" y="25">1 mole</text><text x="45" y="65" font-size="22" fill="#e8590c">6.022 × 10²³ कण</text><text x="35" y="105">mole = mass ÷ molar mass</text>'),
+st:[{b:["1 दर्जन = 12","1 mole = 6.022×10²³"],s:"Bittu, तुम केले दर्जन में खरीदते हो ना, एक दर्जन यानी बारह. Chemistry में कण इतने छोटे होते हैं कि उन्हें दर्जन में नहीं गिन सकते. इसलिए एक बहुत बड़ा bundle बनाया, जिसका नाम है mole. एक mole में होते हैं छह दशमलव शून्य दो दो, गुणा दस की घात तेईस कण."},
+{b:["mole = mass ÷ M","36 g H₂O ÷ 18 = 2 mol","STP: 1 mol गैस = 22.4 L"],s:"Formula बस इतना है: mole बराबर mass भाग molar mass. मान लो छत्तीस ग्राम पानी है. पानी का molar mass अठारह है. तो छत्तीस भाग अठारह, यानी दो mole. और याद रखना, STP पर किसी भी ideal gas का एक mole लगभग बाईस दशमलव चार litre जगह घेरता है."},
+{b:["2H₂ + O₂ → 2H₂O","4 mol H₂, 1 mol O₂","O₂ = limiting"],s:"अब reaction में देखते हैं. दो H₂ और एक O₂ मिलकर दो पानी बनाते हैं. मान लो तुम्हारे पास चार mole H₂ है पर सिर्फ एक mole O₂. तो O₂ पहले खत्म हो जाएगी. उसे limiting reagent कहते हैं. वही तय करती है कि कितना पानी बनेगा. यहाँ दो mole बनेगा."}],
+qa:[["avogadro","Avogadro number छह दशमलव शून्य दो दो गुणा दस की घात तेईस प्रति mole है."],["molar","Molar mass एक mole पदार्थ का वज़न है, gram प्रति mole में."],["limiting","Limiting reagent पहले खत्म होकर product की मात्रा तय करता है."]],
+qz:["चवालीस gram CO₂ में कितने mole हैं? इसका molar mass चवालीस है.",["1","one","एक"]]},
+"Acids and bases":{pic:sv('<rect x="15" y="50" width="145" height="28" fill="#e03131"/><rect x="160" y="50" width="145" height="28" fill="#1c7ed6"/><text x="15" y="40">0 acid</text><text x="140" y="105">pH 7</text><text x="255" y="40">14 base</text>'),
+st:[{b:["नींबू → acid 🍋","साबुन → base 🧼","litmus: acid = लाल"],s:"Bittu, नींबू खट्टा लगता है, वह acid है. साबुन हाथ में चिकना लगता है, वह base है. एक आसान तरीका: नीला litmus paper acid में लाल हो जाता है और लाल litmus paper base में नीला हो जाता है."},
+{b:["acid → H⁺","base → OH⁻","pH = −log[H⁺]","acid + base → salt + पानी"],s:"Arrhenius ने कहा कि acid पानी में H plus देता है और base O H minus. pH बस H plus की मात्रा नापने का एक पैमाना है. pH सात से कम मतलब acid, सात पर neutral, और सात से ज़्यादा मतलब base. और जब acid और base मिलते हैं तो salt और पानी बनते हैं. इसे neutralisation कहते हैं."},
+{b:["Brønsted: H⁺ देना/लेना","Lewis: e⁻ pair लेना/देना","BF₃ = Lewis acid"],s:"अब बड़ा नज़रिया. Brønsted और Lowry के हिसाब से acid proton देता है और base proton लेता है. Lewis ने कहा कि acid वह है जो electron pair लेता है और base वह जो देता है. इसीलिए BF₃ में proton नहीं है, फिर भी वह Lewis acid है, क्योंकि उसे electron pair चाहिए."}],
+qa:[["ph","pH बराबर माइनस log H plus. पच्चीस डिग्री पर सात से कम acidic और सात से ज़्यादा basic."],["lewis","Lewis acid electron pair लेता है, जैसे BF₃."],["litmus","Acid नीले litmus को लाल करता है और base लाल litmus को नीला."]],
+qz:["पच्चीस डिग्री पर pH तीन वाला घोल acid है या base?",["acid","एसिड","अम्ल"]]}};
+// ===== SAARE TOPICS (M.Sc. tak) =====
+const C={
+"Basic Chemistry":"Matter and its states,Atomic structure,Mole concept,Stoichiometry,Chemical equations,Periodic table,Chemical bonding,Redox reactions,Acids and bases,Solutions,Gas laws,Water and hardness,Metals and non-metals,Carbon and its compounds,Everyday chemistry,Environmental chemistry",
+"Physical Chemistry":"Thermodynamics,Thermochemistry,Entropy and free energy,Chemical equilibrium,Ionic equilibrium,Chemical kinetics,Electrochemistry,Surface chemistry,Colloids,Phase rule,Kinetic theory of gases,Real gases,Colligative properties,Quantum chemistry,Schrodinger equation,Molecular spectroscopy,Photochemistry,Statistical thermodynamics,Solid state,Nuclear chemistry,Adsorption isotherms,Polymer physical chemistry",
+"Inorganic Chemistry":"Periodic properties,s-block elements,p-block elements,d-block elements,f-block elements,Coordination compounds,Crystal field theory,Ligand field theory,Molecular orbital theory,VSEPR theory,Hybridization,Acid-base theories,Metallurgy,Organometallic chemistry,Bioinorganic chemistry,Inorganic reaction mechanisms,Cluster compounds,Noble gases,Hydrogen and hydrides,Solid state inorganic chemistry,Magnetic properties,Electronic spectra of complexes,Catalysis,Main group chemistry",
+"Organic Chemistry":"Nomenclature of organic compounds,Isomerism,Stereochemistry,Electronic effects,Reaction intermediates,Alkanes,Alkenes,Alkynes,Aromatic compounds,Alkyl halides,Alcohols and phenols,Ethers,Aldehydes and ketones,Carboxylic acids,Amines,Carbohydrates,Amino acids and proteins,Lipids,Nucleic acids,Polymers,Name reactions,Reagents in organic synthesis,Pericyclic reactions,Photochemistry of organic compounds,Retrosynthesis,Heterocyclic chemistry,Natural products,Terpenoids,Alkaloids,Steroids,Vitamins,Dyes,Drugs and medicinal chemistry,Green chemistry,Organic reaction mechanisms,SN1 and SN2,Elimination reactions,Carbanions and carbocations,Asymmetric synthesis,Organometallic reagents",
+"Analytical Chemistry":"Errors and statistics,Titrations,Gravimetric analysis,Chromatography,UV-Visible spectroscopy,IR spectroscopy,NMR spectroscopy,Mass spectrometry,Atomic absorption,Electroanalytical methods,Thermal analysis,Solvent extraction,X-ray diffraction,Qualitative analysis",
+"Advanced and Applied":"Nanochemistry,Supramolecular chemistry,Materials chemistry,Biochemistry,Enzyme kinetics,Computational chemistry,Industrial chemistry,Petrochemistry,Fuel cells and batteries,Corrosion,Group theory,Symmetry and point groups,Radiochemistry,Medicinal chemistry,Agrochemistry,Food chemistry,Forensic chemistry,Polymer chemistry"};
+let cur=null,si=0,asked=false,run=0;
+function build(f){const L=$('list');L.innerHTML='';f=(f||'').toLowerCase();
+ for(const c in C){const ts=C[c].split(',').filter(x=>x.toLowerCase().includes(f));if(!ts.length)continue;
+  const d=document.createElement('details');d.open=!!f;d.innerHTML='<summary>'+c+' ('+ts.length+')</summary>';
+  ts.forEach(n=>{const b=document.createElement('button');b.textContent=n;if(T[n])b.className='ok';b.onclick=()=>openT(n);d.append(b)});L.append(d)}}
+function board(){const t=T[cur];$('now').textContent=cur;
+ if(!t){$('bb').innerHTML='<h3>'+cur+'</h3>Is topic ka lesson abhi nahi bana hai. Hare (✓) topics abhi padh sakte ho.';return}
+ const s=t.st[si];$('bb').innerHTML='<h3>'+cur+' · '+(si+1)+'/'+t.st.length+'</h3>'+s.b.map(x=>'• '+x).join('<br>')+(si===0?t.pic:'');}
+function openT(n){cur=n;si=0;asked=false;board();if(T[n])speak(T[n].st[0].s)}
+function stop(){run++;window.speechSynthesis&&speechSynthesis.cancel();$('t').className=$('s').className=''}
+function speak(x){stop();if(!window.speechSynthesis)return;const me=run;
+ const a=x.match(/[^.?!]+[.?!]*/g)||[x];
+ a.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='hi-IN';const v=speechSynthesis.getVoices().find(v=>v.name===$('voice').value);if(v){u.voice=v;u.lang=v.lang}
+ u.pitch=+$('tone').value;u.rate=+$('rate').value;u.onstart=()=>{if(me===run)$('t').className='talk'};
+ if(i===a.length-1)u.onend=()=>{if(me===run)$('t').className=''};speechSynthesis.speak(u)})}
+function say(x){const h=$('bb');h.innerHTML+='<br><span style="color:#9be7ff">Ma’am: '+x+'</span>';speak(x)}
+function go(d){if(!cur||!T[cur])return;si=Math.max(0,Math.min(T[cur].st.length-1,si+d));board();speak(T[cur].st[si].s)}
+function answer(){const q=$('q').value.trim().toLowerCase();$('q').value='';if(!q||!cur||!T[cur])return;
+ $('s').className='talk';setTimeout(()=>$('s').className='',1200);
+ if(asked){asked=false;const ok=(q.match(/[a-z0-9\u0900-\u097f]+/g)||[]).some(w=>T[cur].qz[1].includes(w));return say(ok?'शाबाश Bittu, बिल्कुल सही!':'नहीं Bittu, सही जवाब है '+T[cur].qz[1][0]+'.')}
+ const h=T[cur].qa.find(a=>q.includes(a[0]));say(h?h[1]:'Bittu, इसका जवाब मेरे notes में नहीं है. लिख लो, बाद में देखेंगे.')}
+$('find').oninput=e=>build(e.target.value);$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('play').onclick=()=>cur&&T[cur]&&speak(T[cur].st[si].s);$('stop').onclick=stop;
+$('quiz').onclick=()=>{if(cur&&T[cur]){asked=true;say(T[cur].qz[0])}};$('send').onclick=answer;
+$('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;const no=()=>say('Mic nahi chala. Keyboard ka mic ya typing use karo.');
+ if(!R)return no();stop();const r=new R();r.lang='hi-IN';r.onstart=()=>$('s').className='talk';r.onend=()=>$('s').className='';r.onerror=no;r.onresult=e=>{$('q').value=e.results[0][0].transcript;answer()};r.start()};
+function vs(){$('voice').length=1;speechSynthesis.getVoices().filter(v=>/^(hi|en[-_]IN)/.test(v.lang)).forEach(v=>$('voice').add(new Option(v.name)))}
+if(window.speechSynthesis){vs();speechSynthesis.onvoiceschanged=vs}
+build();
+</script></body></html>
